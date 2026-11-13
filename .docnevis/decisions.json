@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "doc": "README.md",
+      "kind": "incomplete",
+      "fact_type": "cli_command",
+      "names": [
+        "add",
+        "balance",
+        "import",
+        "remove",
+        "set"
+      ],
+      "block": "1933a984e5a2c234",
+      "reason": "Line 17 gives a non-exhaustive (\"such as\") list of read-only commands as examples. `add`, `import`, `remove` and `set` change the ledger, so they do not belong in it. `balance` is read-only, but the list is only illustrative, so leaving it out is fine.",
+      "by": "claude-opus-5-5",
+      "date": "2026-11-09"
+    },
+    {
+      "doc": "docs/data-files.rst",
+      "kind": "incomplete",
+      "fact_type": "csv_column",
+      "names": [
+        "description"
+      ],
+      "block": "3e8f94c5cbae778e",
+      "reason": "Lines 56-61 list the checks each row must pass, not the CSV columns, so they only mention columns that have checks. The facts show no check on `description`, so a correct rule about it can't be added here. Line 47 already lists `description` among all the CSV columns.",
+      "by": "claude-opus-5-5",
+      "date": "2026-10-31"
+    },
+    {
+      "doc": "docs/data-files.rst",
+      "kind": "incomplete",
+      "fact_type": "csv_column",
+      "names": [
+        "description",
+        "kind"
+      ],
+      "block": "93f174605dc79154",
+      "reason": "The flagged bullet lists the header columns that must be present, which is meant to be only some of the CSV columns. The full set, including `description` and `kind`, is already listed on line 47. The code facts only show CSV_FIELDS and say nothing about `description` or `kind` being required, so adding them to the required list would not be supported.",
+      "by": "claude-opus-5-5",
+      "date": "2026-10-31"
+    }
+  ]
+}
