@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=5444457d32d1ed4c -->
+<!-- docnevis:begin id=agents-overview source=01446690693a5713 -->
 ledger is a small command-line tool for tracking personal income and expenses, written in Python (3.10+) using only the standard library. It provides subcommands to `add` and `remove` transactions, `list` them with filters, manage monthly category budgets (`budget set`, `budget remove`, `budget show`), print the `balance` of transactions (optionally limited to a date range), print a monthly `summary`, print the number of transactions in the ledger (`count`), print the number of transactions per month (`months`), list the largest expenses (`top`), and `import`/`export` transactions as CSV. All data lives in a single ledger file; commands that change it save on completion, while read-only commands leave it untouched. The package is under `src/` and exposes the `ledger` script via `ledger.cli:main`. The code defines `Transaction` and `Budget` data models, report formatters such as `format_transactions`, `format_monthly_summary` and `format_budget_report`, and storage settings like `DEFAULT_FILENAME`, `FORMAT_VERSION` and `PATH_ENVIRONMENT_VARIABLE`. Further docs are in `docs/cli.rst`, `docs/data-files.rst` and `docs/contributing.rst`, and a CI workflow checks documentation with docnevis, reporting on pull requests and opening doc-fix pull requests on pushes to `main`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=5444457d32d1ed4c -->
+<!-- docnevis:begin id=agents-commands source=01446690693a5713 -->
 - `pip install .`: Install the ledger command
 - `python -m ledger --version`: Run as a module
 - `ledger add 2500 salary --income -d "Monthly pay"`: Record an income
