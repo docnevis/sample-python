@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=e8417f3c8dc2e583 -->
+<!-- docnevis:begin id=agents-overview source=5444457d32d1ed4c -->
 ledger is a small command-line tool for tracking personal income and expenses, written in Python (3.10+) using only the standard library. It provides subcommands to `add` and `remove` transactions, `list` them with filters, manage monthly category budgets (`budget set`, `budget remove`, `budget show`), print the `balance` of transactions (optionally limited to a date range), print a monthly `summary`, print the number of transactions in the ledger (`count`), print the number of transactions per month (`months`), list the largest expenses (`top`), and `import`/`export` transactions as CSV. All data lives in a single ledger file; commands that change it save on completion, while read-only commands leave it untouched. The package is under `src/` and exposes the `ledger` script via `ledger.cli:main`. The code defines `Transaction` and `Budget` data models, report formatters such as `format_transactions`, `format_monthly_summary` and `format_budget_report`, and storage settings like `DEFAULT_FILENAME`, `FORMAT_VERSION` and `PATH_ENVIRONMENT_VARIABLE`. Further docs are in `docs/cli.rst`, `docs/data-files.rst` and `docs/contributing.rst`, and a CI workflow checks documentation with docnevis, reporting on pull requests and opening doc-fix pull requests on pushes to `main`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=e8417f3c8dc2e583 -->
+<!-- docnevis:begin id=agents-commands source=5444457d32d1ed4c -->
 - `pip install .`: Install the ledger command
 - `python -m ledger --version`: Run as a module
 - `ledger add 2500 salary --income -d "Monthly pay"`: Record an income
@@ -29,7 +29,7 @@ ledger is a small command-line tool for tracking personal income and expenses, w
 
 <!-- docnevis:begin id=agents-layout -->
 - `./` (2 files, top level): Packaging and repo-hygiene config for the `ledger` Python package (src layout, version 0.1.0). ([card](ai-docs/cards/root.md))
-- `.github/` (1 file): Defines the GitHub Actions workflow "Docs" that runs the docnevis action on pull requests and pushes to main. ([card](ai-docs/cards/github.md))
+- `.github/` (2 files): Defines the GitHub Actions workflow "Docs" that runs the docnevis action on pull requests and pushes to main. ([card](ai-docs/cards/github.md))
 - `src/` (8 files): Command-line personal ledger that records income and expense transactions and monthly category budgets in a JSON file, with CSV import/export and text reports. ([card](ai-docs/cards/src.md))
 - `test/` (4 files): Unit tests for the `ledger` package, covering models parsing, the Ledger and budget logic, CSV read/write, and the CLI end to end. ([card](ai-docs/cards/test.md))
 <!-- docnevis:end -->
