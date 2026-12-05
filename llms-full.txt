@@ -653,14 +653,14 @@ Defines the GitHub Actions workflow "Docs" that runs the docnevis action on pull
 
 ## Key files
 
-- `.github/workflows/docs.yml`: Single workflow. Defines the "Docs" workflow, one job "docnevis" on ubuntu-latest. Runs actions/checkout@v7 with fetch-depth 0, then docnevis/docnevis@v0.1.1 with env ANTHROPIC_API_KEY, and inputs mode and fail-on. Also sets a concurrency group per ref.
+- `.github/workflows/docs.yml`: Single workflow. Defines the "Docs" workflow, one job "docnevis" on ubuntu-latest. Runs actions/checkout@v7 with fetch-depth 0, then docnevis/docnevis@v0.1.2 with env ANTHROPIC_API_KEY, and inputs mode and fail-on. Also sets a concurrency group per ref.
 - `.github/dependabot.yml`: Dependabot config with one `github-actions` update entry on a weekly schedule. It opens a PR when an Action this repo uses (such as docnevis) has a new release.
 
 ## Public surface
 
 - Workflow name "Docs" and job id "docnevis"
 - Repository secret ANTHROPIC_API_KEY (read via secrets.ANTHROPIC_API_KEY)
-- Action inputs passed to docnevis/docnevis@v0.1.1: mode and fail-on
+- Action inputs passed to docnevis/docnevis@v0.1.2: mode and fail-on
 - Triggers: pull_request (no branch filter) and push to branch main
 - Concurrency group docs-${{ github.ref }}, with cancel-in-progress enabled only for pull_request events
 
@@ -673,7 +673,7 @@ The workflow runs on every pull_request and on pushes to main. It checks out the
 - Keep fetch-depth: 0 on checkout. The comment says it is needed to compare a PR with its base, and a shallow clone breaks that comparison.
 - The mode and fail-on values come from the event name. Changing the triggers or the event conditions changes whether the run reports, fails, or opens a PR.
 - The concurrency settings are tied to the event name too. Changing cancel-in-progress or the group key changes whether PR runs get cancelled or pushes queue behind each other.
-- The action is pinned to docnevis/docnevis@v0.1.1, an exact version tag rather than a commit SHA. Dependabot (`.github/dependabot.yml`) proposes weekly updates to Action versions, so the pin changes when those PRs are merged, not on its own.
+- The action is pinned to docnevis/docnevis@v0.1.2, an exact version tag rather than a commit SHA. Dependabot (`.github/dependabot.yml`) proposes weekly updates to Action versions, so the pin changes when those PRs are merged, not on its own.
 - Both the PR and push paths need ANTHROPIC_API_KEY.
 - The docs target repository and its token are not set in this file, and the file does not show where the action gets its target instead.
 - Write permissions are broad (contents: write). Removing them can break the mode: pr path that opens a PR on main pushes.
