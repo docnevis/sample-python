@@ -91,6 +91,10 @@ def build_parser() -> argparse.ArgumentParser:
     months = commands.add_parser("months")
     months.set_defaults(handler=command_months)
 
+    categories = commands.add_parser("categories")
+    categories.add_argument("-i", "--income", action="store_true")
+    categories.set_defaults(handler=command_categories)
+
     summary = commands.add_parser("summary")
     summary.add_argument("-m", "--month", type=_month_argument)
     summary.set_defaults(handler=command_summary)
@@ -199,6 +203,16 @@ def command_months(ledger: Ledger, args: argparse.Namespace) -> bool:
         print("No transactions.")
     for month, count in sorted(counts.items()):
         print(f"{month}  {count} transaction(s)")
+    return False
+
+
+def command_categories(ledger: Ledger, args: argparse.Namespace) -> bool:
+    kind = Kind.INCOME if args.income else Kind.EXPENSE
+    totals = ledger.totals_by_category(kind=kind)
+    if not totals:
+        print("No income." if args.income else "No expenses.")
+    for category, total in totals.items():
+        print(f"{category}  {total}")
     return False
 
 
