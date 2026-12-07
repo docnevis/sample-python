@@ -1,7 +1,7 @@
 ---
 module: src/
 files: 8
-source: 9e198ca142aa4664
+source: e09ba81c279339d4
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -24,14 +24,14 @@ Command-line personal ledger that records income and expense transactions and mo
 
 ## Public surface
 
-- CLI: ledger [-f FILE] [--version] COMMAND. Commands: add AMOUNT CATEGORY [-d/--description] [--date] [--income]; remove transaction_id; list [--from] [--to] [-c] [-k] [-n/--max] [-s/--search]; import csv_path [--skip-invalid]; export csv_path [--from] [--to]; balance [--from] [--to]; top [-n/--count] (default 3, expenses sorted by amount); months (transaction count per YYYY-MM); summary [-m YYYY-MM]; budget set|remove|show [-m].
+- CLI: ledger [-f FILE] [--version] COMMAND. Commands: add AMOUNT CATEGORY [-d/--description] [--date] [--income]; remove transaction_id; list [--from] [--to] [-c] [-k] [-n/--max] [-s/--search]; import csv_path [--skip-invalid]; export csv_path [--from] [--to]; balance [--from] [--to]; top [-n/--count] (default 3, expenses sorted by amount); count (total transaction count); months (transaction count per YYYY-MM); categories [-i/--income] (expense totals by category, or income totals with -i); summary [-m YYYY-MM]; budget set|remove|show [-m].
 - Package exports (__init__.py): Ledger, Transaction, Budget, Kind, BudgetStatus, ImportResult, RowError, LedgerError, ValidationError, StorageError, DuplicateTransactionError, TransactionNotFoundError, load_ledger, save_ledger, read_transactions, write_transactions.
 - Ledger methods: add, extend, get, remove, filter, categories, total, balance, totals_by_category, totals_by_month, budgets, set_budget, remove_budget, budget_status.
 - storage: default_path, ledger_to_dict, ledger_from_dict, FORMAT_VERSION, DEFAULT_FILENAME, PATH_ENVIRONMENT_VARIABLE, ENCODING (utf-8 for reading and writing the JSON file).
 
 ## How it works
 
-main() parses args, loads the JSON ledger from --file, the LEDGER_FILE env var, or ~/.ledger.json (a missing file yields an empty Ledger), and calls the handler. Handlers mutate the Ledger and return True to trigger save_ledger, which writes a temp file and renames it into place. Read-only handlers (list, top, months, summary, export, balance, budget show) return False. Transaction and Budget validate and normalize their own fields in __post_init__, so the CLI and CSV paths share the same rules. Reports are pure functions over a Ledger or a list of BudgetStatus, and Ledger.__iter__ always yields transactions sorted by (date, id).
+main() parses args, loads the JSON ledger from --file, the LEDGER_FILE env var, or ~/.ledger.json (a missing file yields an empty Ledger), and calls the handler. Handlers mutate the Ledger and return True to trigger save_ledger, which writes a temp file and renames it into place. Read-only handlers (list, top, count, months, categories, summary, export, balance, budget show) return False. Transaction and Budget validate and normalize their own fields in __post_init__, so the CLI and CSV paths share the same rules. Reports are pure functions over a Ledger or a list of BudgetStatus, and Ledger.__iter__ always yields transactions sorted by (date, id).
 
 ## Watch out for
 

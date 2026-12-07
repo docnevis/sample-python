@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=a4bcb838f39c481b -->
-ledger is a small command-line tool for tracking personal income and expenses, written in Python (3.10+) using only the standard library. It provides subcommands to `add` and `remove` transactions, `list` them with filters, manage monthly category budgets (`budget set`, `budget remove`, `budget show`), print the `balance` of transactions (optionally limited to a date range), print a monthly `summary`, print the number of transactions in the ledger (`count`), print the number of transactions per month (`months`), list the largest expenses (`top`), and `import`/`export` transactions as CSV. All data lives in a single ledger file; commands that change it save on completion, while read-only commands leave it untouched. The package is under `src/` and exposes the `ledger` script via `ledger.cli:main`. The code defines `Transaction` and `Budget` data models, report formatters such as `format_transactions`, `format_monthly_summary` and `format_budget_report`, and storage settings like `DEFAULT_FILENAME`, `FORMAT_VERSION` and `PATH_ENVIRONMENT_VARIABLE`. Further docs are in `docs/cli.rst`, `docs/data-files.rst` and `docs/contributing.rst`, and a CI workflow checks documentation with docnevis, reporting on pull requests and opening doc-fix pull requests on pushes to `main`.
+<!-- docnevis:begin id=agents-overview source=25ac838141997357 -->
+ledger is a small command-line tool for tracking personal income and expenses, written in Python (3.10+) using only the standard library. It provides subcommands to `add` and `remove` transactions, `list` them with filters, manage monthly category budgets (`budget set`, `budget remove`, `budget show`), print the `balance` of transactions (optionally limited to a date range), print a monthly `summary`, print the number of transactions in the ledger (`count`), print the number of transactions per month (`months`), list the largest expenses (`top`), print totals by category for expenses or income (`categories`), and `import`/`export` transactions as CSV. All data lives in a single ledger file; commands that change it save on completion, while read-only commands leave it untouched. The package is under `src/` and exposes the `ledger` script via `ledger.cli:main`. The code defines `Transaction` and `Budget` data models, report formatters such as `format_transactions`, `format_monthly_summary` and `format_budget_report`, and storage settings like `DEFAULT_FILENAME`, `FORMAT_VERSION` and `PATH_ENVIRONMENT_VARIABLE`. Further docs are in `docs/cli.rst`, `docs/data-files.rst` and `docs/contributing.rst`, and a CI workflow checks documentation with docnevis, reporting on pull requests and opening doc-fix pull requests on pushes to `main`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=a4bcb838f39c481b -->
+<!-- docnevis:begin id=agents-commands source=25ac838141997357 -->
 - `pip install .`: Install the ledger command
 - `python -m ledger --version`: Run as a module
 - `ledger add 2500 salary --income -d "Monthly pay"`: Record an income
@@ -37,8 +37,8 @@ ledger is a small command-line tool for tracking personal income and expenses, w
 ## What the code defines
 
 <!-- docnevis:begin id=agents-facts -->
-- **cli_command** (13): A subcommand of the `ledger` command-line tool, e.g. a subparser added via argparse add_parser or a dispatched command name in the CLI entry point. Documented in `README.md`, `docs/cli.rst`.
-  `add`, `balance`, `budget`, `count`, `export`, `import`, `list`, `months`, `remove`, `set`, `show`, `summary`, `top`
+- **cli_command** (14): A subcommand of the `ledger` command-line tool, e.g. a subparser added via argparse add_parser or a dispatched command name in the CLI entry point. Documented in `README.md`, `docs/cli.rst`.
+  `add`, `balance`, `budget`, `categories`, `count`, `export`, `import`, `list`, `months`, `remove`, `set`, `show`, `summary`, `top`
 - **cli_flag** (19): A command-line option or positional argument defined via add_argument for the ledger CLI or one of its subcommands. Documented in `README.md`, `docs/cli.rst`, `docs/data-files.rst`.
   `--category`, `--count`, `--date`, `--description`, `--file`, `--from`, `--income`, `--kind`, `--max`, `--month`, `--search`, `--skip-invalid`, `--to`, `--version`, `amount`, `category`, `csv_path`, `limit`, `transaction_id`
 - **data_model** (2): A public data class or model class (e.g. a dataclass or class representing a transaction, account, or entry) and its fields. Documented in `docs/data-files.rst`, `docs/contributing.rst`.

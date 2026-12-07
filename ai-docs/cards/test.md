@@ -1,7 +1,7 @@
 ---
 module: test/
 files: 4
-source: 76511935cf5680cd
+source: 9b362352382004c9
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -16,7 +16,7 @@ Unit tests for the `ledger` package, covering models parsing, the Ledger and bud
 - `test/test_models.py`: Parsing and validation: parse_amount, parse_month, normalize_category, Kind.parse, Transaction and Budget normalization, signed_amount, month, dict round-trip, and the from_dict missing-field error.
 - `test/test_book.py`: Ledger behavior: chronological iteration, len and in, duplicate ids, remove, filter, totals, totals_by_category, totals_by_month, categories, budget_status, set_budget and remove_budget.
 - `test/test_csvio.py`: read_transactions and write_transactions: explicit kind column, sign-based kind, case-insensitive headers, categories lowercased on read, row error collection with line numbers, blank-line skipping, missing columns, empty file, round trip. write_transactions is checked to return the row count.
-- `test/test_cli.py`: Runs main() against a temp --file path, capturing stdout and stderr. Covers add, list, remove, list --search, balance (including --to), import (with and without --skip-invalid), summary, budget, export, top, months, count, and corrupt data files. It does not cover the categories command.
+- `test/test_cli.py`: Runs main() against a temp --file path, capturing stdout and stderr. Covers add, list, remove, list --search, balance (including --to), import (with and without --skip-invalid), summary, budget, export, top, months, count, and corrupt data files. It also covers the categories command, including the --income option.
 
 ## Public surface
 
