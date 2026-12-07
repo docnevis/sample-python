@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "github.com/docnevis/sample-python": {
-      "commit": "8c8a1fca4fc5140e32a830b987bc2f614c269513",
-      "facts_sha256": "bf5ba33bbf9102e709cf0b4f43894c5399abb32eaa29db195ef78bbedd04de12",
-      "synced_at": "2026-12-07T10:57:21+00:00"
+      "commit": "a5b96b0841acfbc98eef040246e6523420f17191",
+      "facts_sha256": "d1f12a6654f61892d32b727b5f13692fe1a5f3f05048ea06c615bd8e3f44eb1b",
+      "synced_at": "2026-12-07T11:19:41+00:00"
     }
   }
 }
