@@ -14,6 +14,7 @@ With it you can:
 - print the number of transactions in the ledger (`count`)
 - print the number of transactions recorded for each month (`months`)
 - list the largest expenses (`top`)
+- print totals by category for expenses, or for income (`categories`)
 - import transactions from CSV files and export them to CSV (`import`, `export`)
 
 All data is kept in one ledger file. Commands that change the ledger save the file when they finish. Commands that only read it, such as `list`, `summary`, `export` and `budget show`, leave the file unchanged.
@@ -80,6 +81,7 @@ If a command fails, ledger prints `ledger: error: ...` to standard error and exi
 - `add`
 - `balance`
 - `budget`
+- `categories`
 - `count`
 - `export`
 - `import`

@@ -14,7 +14,7 @@ Global options:
 - ``--version`` prints the program name and its ``__version__``, then exits.
 - ``-f`` / ``--file`` sets the ledger file to use. If you leave it out, ``main`` uses ``default_path()``.
 
-You must give a subcommand. The choices are ``add``, ``remove``, ``list``, ``import``, ``export``, ``balance``, ``top``, ``count``, ``months``, ``summary`` and ``budget``. The ``budget`` command needs its own action (``ACTION``), which is ``set``, ``remove`` or ``show``.
+You must give a subcommand. The choices are ``add``, ``remove``, ``list``, ``import``, ``export``, ``balance``, ``top``, ``count``, ``months``, ``categories``, ``summary`` and ``budget``. The ``budget`` command needs its own action (``ACTION``), which is ``set``, ``remove`` or ``show``.
 
 ``build_parser`` builds the argument parser. Each subparser uses ``set_defaults(handler=...)`` to attach its handler function, for example ``command_add`` or ``command_budget_show``. ``main`` then runs these steps:
 
@@ -23,7 +23,7 @@ You must give a subcommand. The choices are ``add``, ``remove``, ``list``, ``imp
 #. It calls ``args.handler(ledger, args)``.
 #. If the handler returns ``True``, it writes the ledger back with ``save_ledger``.
 
-Commands that change data return ``True`` when they succeed: ``add``, ``remove``, ``budget set`` and ``budget remove``. ``import`` returns ``True`` only if it added at least one transaction. Read-only commands return ``False``: ``list``, ``export``, ``balance``, ``top``, ``count``, ``months``, ``summary`` and ``budget show``.
+Commands that change data return ``True`` when they succeed: ``add``, ``remove``, ``budget set`` and ``budget remove``. ``import`` returns ``True`` only if it added at least one transaction. Read-only commands return ``False``: ``list``, ``export``, ``balance``, ``top``, ``count``, ``months``, ``categories``, ``summary`` and ``budget show``.
 
 If a ``LedgerError`` is raised, the program prints ``ledger: error: ...`` to standard error and returns ``EXIT_ERROR`` (1). Otherwise it returns ``EXIT_OK`` (0). Dates and months go through ``_date_argument`` and ``_month_argument``. If one can't be parsed, argparse reports it as a usage error.
 
@@ -47,6 +47,9 @@ Subcommands
    * - ``budget``
      - Groups the budget actions set, remove, and show under one command.
      - none
+   * - ``categories``
+     - Prints totals by category for expenses, or for income with the income flag.
+     - command_categories
    * - ``count``
      - Prints the number of transactions in the ledger.
      - command_count
@@ -135,7 +138,7 @@ Options and arguments
      - flag
      - False
      - no
-     - Records the transaction as income instead of an expense.
+     - With ``add``: records the transaction as income instead of an expense. With ``categories`` (``-i``): totals income instead of expenses.
    * - ``--kind``
      - list
      - choice
@@ -189,7 +192,7 @@ Options and arguments
      - str
      - n/a
      - yes
-     - The category the transaction belongs to.
+     - The category of the transaction (``add``) or of the budget (``budget set``, ``budget remove``).
    * - ``csv_path``
      - import
      - Path
