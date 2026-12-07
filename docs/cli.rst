@@ -135,10 +135,10 @@ Options and arguments
      - Only lists transactions on or after this date.
    * - ``--income``
      - add
-     - none
+     - flag
      - False
      - no
-     - Shows income categories instead of expense categories.
+     - With ``add``: records the transaction as income instead of an expense. With ``categories`` (``-i``): totals income instead of expenses.
    * - ``--kind``
      - list
      - choice
@@ -192,7 +192,7 @@ Options and arguments
      - str
      - n/a
      - yes
-     - The category whose budget should be removed.
+     - The category of the transaction (``add``) or of the budget (``budget set``, ``budget remove``).
    * - ``csv_path``
      - import
      - Path
