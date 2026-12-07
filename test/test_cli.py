@@ -72,6 +72,18 @@ class CliTests(unittest.TestCase):
         _, output, _ = self.run_cli("months")
         self.assertEqual(output.splitlines(), ["2026-07  2 transaction(s)", "2026-08  1 transaction(s)"])
 
+    def test_categories(self):
+        _, output, _ = self.run_cli("categories")
+        self.assertEqual(output.strip(), "No expenses.")
+        self.run_cli("add", "12.30", "Lunch", "--date", "2026-07-01")
+        self.run_cli("add", "80", "Shoes", "--date", "2026-07-02")
+        self.run_cli("add", "7.70", "Lunch", "--date", "2026-07-03")
+        self.run_cli("add", "1500", "Salary", "--income", "--date", "2026-07-04")
+        _, output, _ = self.run_cli("categories")
+        self.assertEqual(output.splitlines(), ["shoes  80.00", "lunch  20.00"])
+        _, output, _ = self.run_cli("categories", "--income")
+        self.assertEqual(output.splitlines(), ["salary  1500.00"])
+
     def test_count(self):
         _, output, _ = self.run_cli("count")
         self.assertEqual(output.strip(), "0 transaction(s)")
