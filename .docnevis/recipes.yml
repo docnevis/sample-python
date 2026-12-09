@@ -1,0 +1,61 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: cli_command
+  glob: src/ledger/**/*.py
+  pattern: ^[ \t]*(\w+) = \w+\.add_parser\("(?P<name>[^"]+)"\)(?:(?:\n[ \t]*\1\.(?!set_defaults)[^\n]*)*\n[
+    \t]*\1\.set_defaults\(handler=(?P<handler>\w+)\))?
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 9
+    date: '2026-10-31'
+- fact_type: cli_flag
+  glob: src/ledger/cli.py
+  pattern: ^(?:(?<=add_parser\("(?P<command>[^"\n]+)"\)\n(?:[ \t]*\w+\.add_argument\([^\n]*\n)*)|)[ \t]*\w+\.add_argument\((?:"-[^"\n]*",
+    )?"(?P<name>[^"\n]+)"(?=(?:[^\n]*?\btype=(?P<type>[\w.]+))?)(?=(?:[^\n]*?\bdefault="?(?P<default>[^",)\n]*))?)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 15
+    date: '2026-10-31'
+- fact_type: data_model
+  glob: src/**/*.py
+  pattern: (?<=^@dataclass(?:\([^)\n]*\))?\n)class (?P<name>[A-Za-z]\w*)\b
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 2
+    date: '2026-10-31'
+- fact_type: csv_column
+  glob: src/ledger/**.py
+  pattern: (?<=^(?!REQUIRED)\w*FIELDS\s*=\s*[\(\[][^)\]\n]*)"(?P<name>[^"\n]+)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 5
+    date: '2026-10-31'
+- fact_type: report_type
+  glob: src/ledger/report.py
+  pattern: '^def (?P<name>format_[a-z_]+)\(\w+: (?!Decimal\b|int\b|float\b|str\b)[^)]*\) -> str:'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 3
+    date: '2026-10-31'
+- fact_type: storage_setting
+  glob: src/**/storage.py
+  pattern: ^(?P<name>[A-Z][A-Z0-9_]*)[ \t]*=[ \t]*(?:"(?P<default>[^"\n]*)"|(?P<default>[^\s"#]+))[ \t]*(?:#.*)?$
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 8576048f630ff83195d895c9c18d50f35662780a
+    facts: 3
+    date: '2026-10-31'
